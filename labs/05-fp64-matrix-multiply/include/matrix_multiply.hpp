@@ -8,6 +8,8 @@
 
 namespace finance::lab05 {
 
+using Real = finance::Real;
+
 /// Dense row-major FP64 matrix.
 struct Matrix {
   std::size_t rows = 0;
