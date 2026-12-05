@@ -26,7 +26,11 @@ jobs:
       - name: Show CUDA toolchain
         run: |
           nvcc --version
-          nvidia-smi || echo "no GPU on this runner (compile only)"
+          if (Get-Command nvidia-smi -ErrorAction SilentlyContinue) {
+            nvidia-smi
+          } else {
+            Write-Host "no GPU on this runner (compile only)"
+          }
 
       - name: Configure
         run: >
