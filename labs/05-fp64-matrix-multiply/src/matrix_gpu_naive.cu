@@ -24,6 +24,16 @@ __global__ void gemm_naive_kernel(const Real* a, const Real* b, Real* c,
 
 }  // namespace
 
+bool cuda_available() {
+  int count = 0;
+  const cudaError_t status = cudaGetDeviceCount(&count);
+  if (status != cudaSuccess) {
+    cudaGetLastError();
+    return false;
+  }
+  return count > 0;
+}
+
 Matrix multiply_gpu_naive(const Matrix& a, const Matrix& b) {
   validate_shapes(a, b);
   validate_device_dimensions(a.rows, b.cols, a.cols);
