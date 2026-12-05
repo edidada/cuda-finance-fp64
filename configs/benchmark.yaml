@@ -1,0 +1,10 @@
+# Benchmark configuration (illustrative).
+benchmark:
+  warmup_runs: 3
+  measured_runs: 10
+  matrix_sizes: [256, 512, 1024, 2048]
+  vector_sizes: [16777216, 67108864]
+  monte_carlo_paths: [100000, 1000000]
+  monte_carlo_steps: 32
+  record_system_info: true
+  record_power_draw: false

@@ -1,0 +1,11 @@
+# Engine configuration. Override at runtime with FINANCE_* environment
+# variables; see include/finance/config.hpp.
+engine:
+  device_id: 0
+  enable_cuda: true
+  memory_pool_mb: 1024
+  stream_count: 4
+  threads_per_block: 256
+  strict_fp64: true
+  random_seed: 20260101
+  log_level: info

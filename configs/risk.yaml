@@ -1,0 +1,16 @@
+# Default risk configuration (illustrative).
+risk:
+  confidence_levels: [0.95, 0.99]
+  var_method: historical
+  expected_shortfall: true
+  observation_window: 5000
+  random_seed: 20260101
+
+stress:
+  scenarios:
+    - name: equity_shock
+      equity_return: -0.10
+      rate_shift_bp: 0
+    - name: rate_shock
+      equity_return: 0
+      rate_shift_bp: 100

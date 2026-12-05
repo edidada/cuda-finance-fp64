@@ -1,0 +1,13 @@
+---
+Checks: >
+  -*,
+  bugprone-*,
+  performance-*,
+  readability-avoid-const-params-in-decls,
+  readability-braces-around-statements,
+  modernize-use-nullptr,
+  modernize-use-override,
+  cppcoreguidelines-init-variables
+WarningsAsErrors: ""
+HeaderFilterRegex: "include/finance/.*\\.hpp$"
+FormatStyle: file

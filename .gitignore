@@ -1,0 +1,57 @@
+# Build directories
+build/
+build-*/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+CMakeUserPresets.json
+
+# Binaries and libraries
+*.exe
+*.dll
+*.lib
+*.so
+*.dylib
+*.a
+*.o
+*.obj
+*.pdb
+*.ilk
+*.exp
+
+# CUDA
+*.cubin
+*.fatbin
+*.ptx
+*.sass
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+*.qdrep
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+.cache/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Data / benchmark output
+datasets/market/raw/
+datasets/reference/*.large
+benchmarks/results/local/
+labs/**/results/*.local.csv
+
+# OS
+.DS_Store
+Thumbs.db

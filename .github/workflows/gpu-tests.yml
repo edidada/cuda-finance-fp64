@@ -1,0 +1,49 @@
+name: gpu-tests
+
+# Requires a self-hosted runner with a real NVIDIA GPU. Register the runner with
+# the labels `self-hosted`, `linux` and `gpu`. The workflow is manual because
+# GitHub-hosted runners do not expose GPUs.
+
+on:
+  workflow_dispatch:
+    inputs:
+      cuda_architectures:
+        description: "CMAKE_CUDA_ARCHITECTURES for the GPU runner"
+        required: false
+        default: "70;80;90"
+
+jobs:
+  gpu:
+    name: GPU correctness and benchmark smoke test
+    runs-on: [self-hosted, linux, gpu]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Environment
+        run: |
+          nvidia-smi
+          nvcc --version
+          cmake --version
+
+      - name: Configure
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DFINANCE_ENABLE_CUDA=ON \
+            -DFINANCE_CUDA_ARCHITECTURES="${{ inputs.cuda_architectures }}" \
+            -DFINANCE_WARNINGS_AS_ERRORS=ON
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure --timeout 900
+
+      - name: Lab smoke tests
+        run: |
+          ./build/apps/gpu_info
+          ./build/labs/01-device-query/lab01_device_query
+          ./build/labs/02-fp64-vector-add/lab02_vector_add
+          ./build/labs/03-fp64-array-reduction/lab03_reduction
+          ./build/labs/04-fp64-dot-product/lab04_dot_product
+          ./build/labs/05-fp64-matrix-multiply/lab05_matrix_multiply 256

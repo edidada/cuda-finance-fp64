@@ -1,0 +1,19 @@
+# Default pricing configuration (values are illustrative, not calibrated).
+option:
+  type: call
+  spot: 100.0
+  strike: 100.0
+  rate: 0.05
+  dividend_yield: 0.0
+  volatility: 0.20
+  maturity: 1.0
+
+monte_carlo:
+  paths: 200000
+  steps: 64
+  seed: 42
+  antithetic: true
+
+numerics:
+  implied_volatility_tolerance: 1.0e-10
+  implied_volatility_max_iterations: 100

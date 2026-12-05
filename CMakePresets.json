@@ -1,0 +1,60 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 22,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "default",
+      "displayName": "Release (CUDA auto-detect)",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "FINANCE_ENABLE_CUDA": "ON",
+        "FINANCE_BUILD_TESTS": "ON",
+        "FINANCE_BUILD_BENCHMARKS": "ON",
+        "FINANCE_BUILD_LABS": "ON"
+      }
+    },
+    {
+      "name": "cpu",
+      "displayName": "Release (CPU reference only)",
+      "inherits": "default",
+      "binaryDir": "${sourceDir}/build-cpu",
+      "cacheVariables": {
+        "FINANCE_ENABLE_CUDA": "OFF",
+        "FINANCE_BUILD_LABS": "OFF"
+      }
+    },
+    {
+      "name": "debug",
+      "displayName": "Debug",
+      "inherits": "default",
+      "binaryDir": "${sourceDir}/build-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "default", "configurePreset": "default" },
+    { "name": "cpu", "configurePreset": "cpu" },
+    { "name": "debug", "configurePreset": "debug" }
+  ],
+  "testPresets": [
+    {
+      "name": "default",
+      "configurePreset": "default",
+      "output": { "outputOnFailure": true },
+      "execution": { "timeout": 600 }
+    },
+    {
+      "name": "cpu",
+      "configurePreset": "cpu",
+      "output": { "outputOnFailure": true },
+      "execution": { "timeout": 600 }
+    }
+  ]
+}

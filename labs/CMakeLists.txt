@@ -1,0 +1,5 @@
+add_subdirectory(01-device-query)
+add_subdirectory(02-fp64-vector-add)
+add_subdirectory(03-fp64-array-reduction)
+add_subdirectory(04-fp64-dot-product)
+add_subdirectory(05-fp64-matrix-multiply)
