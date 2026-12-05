@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "finance/cuda.hpp"
+#include "internal/cublas_check.hpp"
 #include "internal/cuda_check.hpp"
 #include "internal/device_buffer.hpp"
 
@@ -35,7 +36,7 @@ void gemm(const Real* a, const Real* b, Real* c,
   device_b.copy_from_host(b, k * n);
 
   cublasHandle_t handle = nullptr;
-  FINANCE_CUDA_CHECK(cublasCreate(&handle));
+  FINANCE_CUBLAS_CHECK(cublasCreate(&handle));
 
   const Real alpha = 1.0;
   const Real beta = 0.0;
@@ -49,7 +50,7 @@ void gemm(const Real* a, const Real* b, Real* c,
       device_a.data(), static_cast<int>(k),
       &beta, device_c.data(), static_cast<int>(n));
 
-  FINANCE_CUDA_CHECK(cublasDestroy(handle));
+  FINANCE_CUBLAS_CHECK(cublasDestroy(handle));
   if (status != CUBLAS_STATUS_SUCCESS) {
     raise(ErrorCode::cuda_error, "cublasDgemm failed");
   }

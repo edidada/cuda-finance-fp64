@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "finance/cuda.hpp"
+#include "internal/cublas_check.hpp"
 #include "internal/cuda_check.hpp"
 #include "internal/device_buffer.hpp"
 
@@ -99,7 +100,7 @@ Real dot(const Real* a, const Real* b, std::size_t n) {
   device_b.copy_from_host(b, n);
 
   cublasHandle_t handle = nullptr;
-  FINANCE_CUDA_CHECK(cublasCreate(&handle));
+  FINANCE_CUBLAS_CHECK(cublasCreate(&handle));
 
   Real total = 0.0;
   std::size_t offset = 0;
@@ -119,7 +120,7 @@ Real dot(const Real* a, const Real* b, std::size_t n) {
     offset += static_cast<std::size_t>(chunk);
   }
 
-  FINANCE_CUDA_CHECK(cublasDestroy(handle));
+  FINANCE_CUBLAS_CHECK(cublasDestroy(handle));
   return total;
 }
 

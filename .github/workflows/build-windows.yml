@@ -17,6 +17,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install CUDA toolkit
+        uses: Jimver/cuda-toolkit@v0.2.19
+        with:
+          cuda: "12.9.1"
+          method: network
+          use-graphical-driver: false
+
       - name: Show CUDA toolchain
         run: |
           nvcc --version

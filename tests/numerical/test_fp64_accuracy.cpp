@@ -53,7 +53,7 @@ int main() {
     // Dot product on ordinary FX-sized magnitudes.
     const std::vector<Real> a = {1.0, 2.0, 3.0, 4.0};
     const std::vector<Real> b = {0.5, -1.0, 2.0, 0.25};
-    FT_CHECK_NEAR(10.0, finance::cpu::dot(a.data(), b.data(), a.size()), 1e-15);
+    FT_CHECK_NEAR(5.5, finance::cpu::dot(a.data(), b.data(), a.size()), 1e-15);
   }
 
   return finance_test::summary("test_fp64_accuracy");

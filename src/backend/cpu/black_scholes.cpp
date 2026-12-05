@@ -108,7 +108,8 @@ Greeks black_scholes_greeks(const EuropeanOption& option) {
   const Real spot_term = option.spot * std::exp(-option.dividend_yield * option.maturity);
   const Real strike_term = option.strike * std::exp(-option.rate * option.maturity);
 
-  greeks.gamma = spot_term * pdf_d1 / (option.spot * sigma_sqrt_t);
+  greeks.gamma = std::exp(-option.dividend_yield * option.maturity) * pdf_d1 /
+                 (option.spot * sigma_sqrt_t);
   greeks.vega = spot_term * pdf_d1 * sqrt_t;
 
   if (option.type == OptionType::call) {
