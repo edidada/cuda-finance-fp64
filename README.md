@@ -475,7 +475,8 @@ FP64 适合定价、风险建模及科学计算；银行账务、余额、清结
   （naive / shared-memory tiled / register tiled / cuBLAS）。
 - 测试：单元、数值精度、收敛性与可复现性测试；无 GPU 时 GPU 用例自动跳过。
 - CI：Linux CUDA 编译、CPU 测试、Windows MSVC + CUDA 编译；GPU 测试工作流
-  使用 self-hosted runner 手动触发。
+  使用 self-hosted runner 手动触发，无 self-hosted 时可使用 Modal serverless
+  GPU（见 `docs/ci/gpu-testing.md`）。
 
 本地不要求安装 CUDA：所有编译验证在 GitHub Actions 中完成。普通 CPU 构建：
 

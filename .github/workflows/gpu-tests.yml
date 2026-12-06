@@ -3,6 +3,9 @@ name: gpu-tests
 # Requires a self-hosted runner with a real NVIDIA GPU. Register the runner with
 # the labels `self-hosted`, `linux` and `gpu`. The workflow is manual because
 # GitHub-hosted runners do not expose GPUs.
+#
+# No self-hosted runner? Use .github/workflows/gpu-tests-modal.yml instead
+# (serverless GPU through Modal, see docs/ci/gpu-testing.md).
 
 on:
   workflow_dispatch:
