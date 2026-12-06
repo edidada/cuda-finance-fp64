@@ -45,21 +45,17 @@ WORKSPACE = "/workspace"
 BUILD_DIR = f"{WORKSPACE}/build"
 
 image = (
-    modal.Image.from_registry(CUDA_IMAGE)
+    modal.Image.from_registry(CUDA_IMAGE, add_python="3.11")
     .apt_install(
         "ca-certificates",
         "ninja-build",
         "g++",
         "gcc",
         "make",
-        "python3",
-        "python3-pip",
     )
     # A current CMake knows every CUDA architecture, including Ada and Hopper.
-    .run_commands(
-        "python3 -m pip install --no-cache-dir 'cmake>=3.28,<4'",
-        "cmake --version",
-    )
+    .pip_install("cmake>=3.28,<4")
+    .run_commands("cmake --version")
     .add_local_dir(".", remote_path=WORKSPACE, copy=True)
     .run_commands(
         f"cmake -S {WORKSPACE} -B {BUILD_DIR} -G Ninja "
